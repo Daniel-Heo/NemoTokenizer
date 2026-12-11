@@ -9,7 +9,7 @@ PYBIND11_MODULE(nemo_tokenizer_core, m) {
     
     py::class_<NemoTokenizer>(m, "NemoTokenizerCore")
         .def(py::init<>())
-        .def("loadTokenizer", &NemoTokenizer::loadTokenizer)
+        .def("loadTokenizer", static_cast<void (NemoTokenizer::*)(const std::string&)>(&NemoTokenizer::loadTokenizer))
         .def("tokenize", &NemoTokenizer::tokenize, 
             py::arg("text"), py::arg("add_special_tokens") = true)
         .def("batch_tokenize", &NemoTokenizer::batch_tokenize, 

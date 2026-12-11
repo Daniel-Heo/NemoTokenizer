@@ -22,11 +22,12 @@ tokenize_time = time.time() - start_time
 
 - Automatic model selection from `tokenizer.json` (`model.type` + `pre_tokenizer`/`decoder`):
   - **WordPiece** (BERT family): `BertNormalizer` + `BertPreTokenizer` + WordPiece, same rules as the HF/BERT reference implementation (`max_input_chars_per_word`, `continuing_subword_prefix`, `[UNK]` for whole word on failure). Non-standard WordPiece configurations fall back to a legacy whitespace/punctuation splitter with a warning.
-  - **Byte-level BPE** (GPT-2 / RoBERTa / Qwen family): added-token splitting → `Digits` (optional) → `ByteLevel` (GPT-2 regex, `add_prefix_space`, `use_regex`) or the Qwen3.5/3.6/3.8 `Split` regex → byte-to-unicode mapping → rank-ordered merges (`ignore_merges` supported).
-  - **SentencePiece BPE** (e.g. NLLB) and **SentencePiece Unigram** (Viterbi, identical to HF `Unigram::encode_optimized`): normalizers `Precompiled`, `Replace`, `Strip`, `NFC`, `NFKC`, `Nmt`, `Prepend`; pre-tokenizers `Metaspace` (optionally preceded by `WhitespaceSplit`); `<unk>` / byte-fallback (`<0xNN>`) handling.
+  - **Byte-level BPE** (GPT-2 / RoBERTa / Qwen / Hy-MT3 family): added-token splitting → `Digits` (optional) → `ByteLevel` (GPT-2 regex, `add_prefix_space`, `use_regex`), the Qwen3.5/3.6/3.8 `Split` regex, or the Hy-MT3 multi-stage `Split` regexes (numbers `\p{N}{1,3}`, CJK runs, main regex — applied in `tokenizer.json` order, each stage only inside the previous stage's pieces, same as HF) → byte-to-unicode mapping → rank-ordered merges (`ignore_merges` supported).
+  - **SentencePiece BPE** (e.g. NLLB, Cohere Transcribe 2.0) and **SentencePiece Unigram** (Viterbi, identical to HF `Unigram::encode_optimized`): normalizers `Precompiled`, `Replace`, `Strip`, `NFC`, `NFKC`, `Nmt`, `Prepend`; pre-tokenizers `Metaspace` (optionally preceded by `WhitespaceSplit`), or none when the normalizer adds `▁` (`Prepend` + `Replace " "→"▁"`, e.g. Cohere Transcribe 2.0); `<unk>` / byte-fallback (`<0xNN>`) handling; `Sequence` decoder (`Replace`, `ByteFallback`, `Fuse`, `Strip`) with strict UTF-8 validation identical to Rust `String::from_utf8`.
 - Post-processors `TemplateProcessing`, `BertProcessing`, `RobertaProcessing` (special tokens added when `add_special_tokens=True`).
 - Unicode handling without external ICU/regex libraries:
   - `\p{L}` / `\p{N}` tables (Unicode 16.0, same as HF ByteLevel/Oniguruma), 64 KB BMP lookup + binary search above the BMP
+  - `\p{P}` ∪ `\p{S}` range table generated from the HF `Split` regex engine (Oniguruma), used by the Hy-MT3 regexes
   - NFC/NFD/NFKC normalization (Unicode 9.0 data, same as the HF normalizers)
   - Grapheme clustering (UAX #29, Unicode 17)
   - Hangul syllables are decomposed to Jamo arithmetically in uncased WordPiece (no normalization pass)
@@ -128,6 +129,7 @@ int main() {
     NemoTokenizer tokenizer;
     try {
         tokenizer.loadTokenizer("tokenizer.json");   // throws std::runtime_error on unsupported configs
+        // tokenizer.loadTokenizer(L"C:\\모델\\tokenizer.json");   // wide path: non-ASCII folders on any Windows code page
     } catch (const std::exception& e) {
         std::cerr << "load failed: " << e.what() << '\n';
         return 1;
@@ -151,11 +153,12 @@ int main() {
 
 | Method | Description |
 |--------|-------------|
-| `void loadTokenizer(const std::string& path)` | Loads `tokenizer.json`, detects the model type and builds the lookup structures. Reloading invalidates per-thread caches. |
+| `void loadTokenizer(const std::string& path)` | Loads `tokenizer.json`, detects the model type and builds the lookup structures. Reloading invalidates per-thread caches. On MSVC the narrow path is interpreted in the process ANSI code page. |
+| `void loadTokenizer(const std::wstring& path)` | Same as above, but opens paths containing non-ASCII characters (e.g. Korean folder names) regardless of the code page: UTF-16 path on Windows, converted to UTF-8 elsewhere. |
 | `std::vector<std::string> tokenize(text, add_special_tokens=true)` | Text → tokens |
 | `std::vector<std::vector<std::string>> batch_tokenize(texts, add_special_tokens=true)` | Parallel `tokenize` over a list (OpenMP) |
 | `std::vector<int> encode(text, add_special_tokens=true)` | Text → token IDs |
-| `std::string decode(ids, skip_special_tokens=true)` | Token IDs → text (WordPiece cleanup / Metaspace / byte-level decoding chosen automatically) |
+| `std::string decode(ids, skip_special_tokens=true)` | Token IDs → text (WordPiece cleanup / Metaspace / byte-level / SentencePiece `Sequence` decoding chosen automatically) |
 | `std::vector<int> convert_tokens_to_ids(tokens, add_special_tokens=true)` | Tokens → IDs (`unk` for unknown tokens) |
 | `std::vector<std::string> convert_ids_to_tokens(ids, skip_special_tokens=true)` | IDs → tokens |
 | `std::string convert_tokens_to_text(tokens, skip_special_tokens=true)` | Tokens → text |
@@ -173,16 +176,16 @@ int main() {
 |---------|-----------|
 | `model.type` | `WordPiece`, `BPE` (byte-level and SentencePiece), `Unigram` |
 | `normalizer` | `BertNormalizer`, `NFC`, `NFKC`, `Nmt`, `Precompiled`, `Replace` (string pattern or `" {2,}"`), `Strip`, `Prepend`, `Sequence` of the above |
-| `pre_tokenizer` | `BertPreTokenizer`, `ByteLevel`, `Digits`, `Split` (Qwen3.5/3.6/3.8 regex, `Isolated`), `Metaspace`, `WhitespaceSplit`, `Sequence` |
+| `pre_tokenizer` | `BertPreTokenizer`, `ByteLevel`, `Digits`, `Split` (Qwen3.5/3.6/3.8 regex, Hy-MT3 regexes, `Isolated`), `Metaspace`, `WhitespaceSplit`, `Sequence`; none for SentencePiece BPE when the normalizer adds `▁` |
 | `post_processor` | `TemplateProcessing`, `BertProcessing`, `RobertaProcessing`, `Sequence`; `ByteLevel` (offsets only) is ignored |
-| `decoder` | `WordPiece`, `Metaspace`, `ByteLevel` |
+| `decoder` | `WordPiece`, `Metaspace`, `ByteLevel`, `Sequence` (`Replace`, `ByteFallback`, `Fuse`, `Strip`) |
 | `added_tokens` | Matched verbatim in the input; `special=true` entries are treated as special tokens |
 
 Unsupported combinations raise `std::runtime_error` (Python: `RuntimeError`) at load time with a message naming the offending component, for example `BPE: unsupported pre_tokenizer type 'Whitespace'` or `SentencePiece: Metaspace pre_tokenizer not found`.
 
 ## Tested model families
 
-BERT (cased/uncased, multilingual), GPT-2, RoBERTa, Qwen 3.5 / 3.6 / 3.8, NLLB (SentencePiece BPE), SentencePiece Unigram models.
+BERT (cased/uncased, multilingual), GPT-2, RoBERTa, Qwen 3.5 / 3.6 / 3.8, Tencent Hy-MT3, NLLB (SentencePiece BPE), Cohere Transcribe 2.0 (SentencePiece BPE), SentencePiece Unigram models.
 
 ## License
 

@@ -254,6 +254,69 @@ static const uint32_t kMarkRanges[][2] = {
     {0x1E4EC,0x1E4EF},{0x1E5EE,0x1E5EF},{0x1E8D0,0x1E8D6},{0x1E944,0x1E94A},{0xE0100,0xE01EF}
 };
 static const size_t kMarkRangeCount = sizeof(kMarkRanges) / sizeof(kMarkRanges[0]);
+// 문장부호·기호(\p{P}∪\p{S}) 범위: HF Split 정규식(Oniguruma)에 글자마다 물어 만든 표 (tests/gen_punct_sym_table.py, Hy-MT3 정규식용)
+static const uint32_t kPunctSymRanges[][2] = {
+    {0x0021, 0x002F}, {0x003A, 0x0040}, {0x005B, 0x0060}, {0x007B, 0x007E}, {0x00A1, 0x00A9}, {0x00AB, 0x00AC},
+    {0x00AE, 0x00B1}, {0x00B4, 0x00B4}, {0x00B6, 0x00B8}, {0x00BB, 0x00BB}, {0x00BF, 0x00BF}, {0x00D7, 0x00D7},
+    {0x00F7, 0x00F7}, {0x02C2, 0x02C5}, {0x02D2, 0x02DF}, {0x02E5, 0x02EB}, {0x02ED, 0x02ED}, {0x02EF, 0x02FF},
+    {0x0375, 0x0375}, {0x037E, 0x037E}, {0x0384, 0x0385}, {0x0387, 0x0387}, {0x03F6, 0x03F6}, {0x0482, 0x0482},
+    {0x055A, 0x055F}, {0x0589, 0x058A}, {0x058D, 0x058F}, {0x05BE, 0x05BE}, {0x05C0, 0x05C0}, {0x05C3, 0x05C3},
+    {0x05C6, 0x05C6}, {0x05F3, 0x05F4}, {0x0606, 0x060F}, {0x061B, 0x061B}, {0x061D, 0x061F}, {0x066A, 0x066D},
+    {0x06D4, 0x06D4}, {0x06DE, 0x06DE}, {0x06E9, 0x06E9}, {0x06FD, 0x06FE}, {0x0700, 0x070D}, {0x07F6, 0x07F9},
+    {0x07FE, 0x07FF}, {0x0830, 0x083E}, {0x085E, 0x085E}, {0x0888, 0x0888}, {0x0964, 0x0965}, {0x0970, 0x0970},
+    {0x09F2, 0x09F3}, {0x09FA, 0x09FB}, {0x09FD, 0x09FD}, {0x0A76, 0x0A76}, {0x0AF0, 0x0AF1}, {0x0B70, 0x0B70},
+    {0x0BF3, 0x0BFA}, {0x0C77, 0x0C77}, {0x0C7F, 0x0C7F}, {0x0C84, 0x0C84}, {0x0D4F, 0x0D4F}, {0x0D79, 0x0D79},
+    {0x0DF4, 0x0DF4}, {0x0E3F, 0x0E3F}, {0x0E4F, 0x0E4F}, {0x0E5A, 0x0E5B}, {0x0F01, 0x0F17}, {0x0F1A, 0x0F1F},
+    {0x0F34, 0x0F34}, {0x0F36, 0x0F36}, {0x0F38, 0x0F38}, {0x0F3A, 0x0F3D}, {0x0F85, 0x0F85}, {0x0FBE, 0x0FC5},
+    {0x0FC7, 0x0FCC}, {0x0FCE, 0x0FDA}, {0x104A, 0x104F}, {0x109E, 0x109F}, {0x10FB, 0x10FB}, {0x1360, 0x1368},
+    {0x1390, 0x1399}, {0x1400, 0x1400}, {0x166D, 0x166E}, {0x169B, 0x169C}, {0x16EB, 0x16ED}, {0x1735, 0x1736},
+    {0x17D4, 0x17D6}, {0x17D8, 0x17DB}, {0x1800, 0x180A}, {0x1940, 0x1940}, {0x1944, 0x1945}, {0x19DE, 0x19FF},
+    {0x1A1E, 0x1A1F}, {0x1AA0, 0x1AA6}, {0x1AA8, 0x1AAD}, {0x1B4E, 0x1B4F}, {0x1B5A, 0x1B6A}, {0x1B74, 0x1B7F},
+    {0x1BFC, 0x1BFF}, {0x1C3B, 0x1C3F}, {0x1C7E, 0x1C7F}, {0x1CC0, 0x1CC7}, {0x1CD3, 0x1CD3}, {0x1FBD, 0x1FBD},
+    {0x1FBF, 0x1FC1}, {0x1FCD, 0x1FCF}, {0x1FDD, 0x1FDF}, {0x1FED, 0x1FEF}, {0x1FFD, 0x1FFE}, {0x2010, 0x2027},
+    {0x2030, 0x205E}, {0x207A, 0x207E}, {0x208A, 0x208E}, {0x20A0, 0x20C0}, {0x2100, 0x2101}, {0x2103, 0x2106},
+    {0x2108, 0x2109}, {0x2114, 0x2114}, {0x2116, 0x2118}, {0x211E, 0x2123}, {0x2125, 0x2125}, {0x2127, 0x2127},
+    {0x2129, 0x2129}, {0x212E, 0x212E}, {0x213A, 0x213B}, {0x2140, 0x2144}, {0x214A, 0x214D}, {0x214F, 0x214F},
+    {0x218A, 0x218B}, {0x2190, 0x2429}, {0x2440, 0x244A}, {0x249C, 0x24E9}, {0x2500, 0x2775}, {0x2794, 0x2B73},
+    {0x2B76, 0x2B95}, {0x2B97, 0x2BFF}, {0x2CE5, 0x2CEA}, {0x2CF9, 0x2CFC}, {0x2CFE, 0x2CFF}, {0x2D70, 0x2D70},
+    {0x2E00, 0x2E2E}, {0x2E30, 0x2E5D}, {0x2E80, 0x2E99}, {0x2E9B, 0x2EF3}, {0x2F00, 0x2FD5}, {0x2FF0, 0x2FFF},
+    {0x3001, 0x3004}, {0x3008, 0x3020}, {0x3030, 0x3030}, {0x3036, 0x3037}, {0x303D, 0x303F}, {0x309B, 0x309C},
+    {0x30A0, 0x30A0}, {0x30FB, 0x30FB}, {0x3190, 0x3191}, {0x3196, 0x319F}, {0x31C0, 0x31E5}, {0x31EF, 0x31EF},
+    {0x3200, 0x321E}, {0x322A, 0x3247}, {0x3250, 0x3250}, {0x3260, 0x327F}, {0x328A, 0x32B0}, {0x32C0, 0x33FF},
+    {0x4DC0, 0x4DFF}, {0xA490, 0xA4C6}, {0xA4FE, 0xA4FF}, {0xA60D, 0xA60F}, {0xA673, 0xA673}, {0xA67E, 0xA67E},
+    {0xA6F2, 0xA6F7}, {0xA700, 0xA716}, {0xA720, 0xA721}, {0xA789, 0xA78A}, {0xA828, 0xA82B}, {0xA836, 0xA839},
+    {0xA874, 0xA877}, {0xA8CE, 0xA8CF}, {0xA8F8, 0xA8FA}, {0xA8FC, 0xA8FC}, {0xA92E, 0xA92F}, {0xA95F, 0xA95F},
+    {0xA9C1, 0xA9CD}, {0xA9DE, 0xA9DF}, {0xAA5C, 0xAA5F}, {0xAA77, 0xAA79}, {0xAADE, 0xAADF}, {0xAAF0, 0xAAF1},
+    {0xAB5B, 0xAB5B}, {0xAB6A, 0xAB6B}, {0xABEB, 0xABEB}, {0xFB29, 0xFB29}, {0xFBB2, 0xFBC2}, {0xFD3E, 0xFD4F},
+    {0xFDCF, 0xFDCF}, {0xFDFC, 0xFDFF}, {0xFE10, 0xFE19}, {0xFE30, 0xFE52}, {0xFE54, 0xFE66}, {0xFE68, 0xFE6B},
+    {0xFF01, 0xFF0F}, {0xFF1A, 0xFF20}, {0xFF3B, 0xFF40}, {0xFF5B, 0xFF65}, {0xFFE0, 0xFFE6}, {0xFFE8, 0xFFEE},
+    {0xFFFC, 0xFFFD}, {0x10100, 0x10102}, {0x10137, 0x1013F}, {0x10179, 0x10189}, {0x1018C, 0x1018E}, {0x10190, 0x1019C},
+    {0x101A0, 0x101A0}, {0x101D0, 0x101FC}, {0x1039F, 0x1039F}, {0x103D0, 0x103D0}, {0x1056F, 0x1056F}, {0x10857, 0x10857},
+    {0x10877, 0x10878}, {0x1091F, 0x1091F}, {0x1093F, 0x1093F}, {0x10A50, 0x10A58}, {0x10A7F, 0x10A7F}, {0x10AC8, 0x10AC8},
+    {0x10AF0, 0x10AF6}, {0x10B39, 0x10B3F}, {0x10B99, 0x10B9C}, {0x10D6E, 0x10D6E}, {0x10D8E, 0x10D8F}, {0x10EAD, 0x10EAD},
+    {0x10F55, 0x10F59}, {0x10F86, 0x10F89}, {0x11047, 0x1104D}, {0x110BB, 0x110BC}, {0x110BE, 0x110C1}, {0x11140, 0x11143},
+    {0x11174, 0x11175}, {0x111C5, 0x111C8}, {0x111CD, 0x111CD}, {0x111DB, 0x111DB}, {0x111DD, 0x111DF}, {0x11238, 0x1123D},
+    {0x112A9, 0x112A9}, {0x113D4, 0x113D5}, {0x113D7, 0x113D8}, {0x1144B, 0x1144F}, {0x1145A, 0x1145B}, {0x1145D, 0x1145D},
+    {0x114C6, 0x114C6}, {0x115C1, 0x115D7}, {0x11641, 0x11643}, {0x11660, 0x1166C}, {0x116B9, 0x116B9}, {0x1173C, 0x1173F},
+    {0x1183B, 0x1183B}, {0x11944, 0x11946}, {0x119E2, 0x119E2}, {0x11A3F, 0x11A46}, {0x11A9A, 0x11A9C}, {0x11A9E, 0x11AA2},
+    {0x11B00, 0x11B09}, {0x11BE1, 0x11BE1}, {0x11C41, 0x11C45}, {0x11C70, 0x11C71}, {0x11EF7, 0x11EF8}, {0x11F43, 0x11F4F},
+    {0x11FD5, 0x11FF1}, {0x11FFF, 0x11FFF}, {0x12470, 0x12474}, {0x12FF1, 0x12FF2}, {0x16A6E, 0x16A6F}, {0x16AF5, 0x16AF5},
+    {0x16B37, 0x16B3F}, {0x16B44, 0x16B45}, {0x16D6D, 0x16D6F}, {0x16E97, 0x16E9A}, {0x16FE2, 0x16FE2}, {0x1BC9C, 0x1BC9C},
+    {0x1BC9F, 0x1BC9F}, {0x1CC00, 0x1CCEF}, {0x1CD00, 0x1CEB3}, {0x1CF50, 0x1CFC3}, {0x1D000, 0x1D0F5}, {0x1D100, 0x1D126},
+    {0x1D129, 0x1D164}, {0x1D16A, 0x1D16C}, {0x1D183, 0x1D184}, {0x1D18C, 0x1D1A9}, {0x1D1AE, 0x1D1EA}, {0x1D200, 0x1D241},
+    {0x1D245, 0x1D245}, {0x1D300, 0x1D356}, {0x1D6C1, 0x1D6C1}, {0x1D6DB, 0x1D6DB}, {0x1D6FB, 0x1D6FB}, {0x1D715, 0x1D715},
+    {0x1D735, 0x1D735}, {0x1D74F, 0x1D74F}, {0x1D76F, 0x1D76F}, {0x1D789, 0x1D789}, {0x1D7A9, 0x1D7A9}, {0x1D7C3, 0x1D7C3},
+    {0x1D800, 0x1D9FF}, {0x1DA37, 0x1DA3A}, {0x1DA6D, 0x1DA74}, {0x1DA76, 0x1DA83}, {0x1DA85, 0x1DA8B}, {0x1E14F, 0x1E14F},
+    {0x1E2FF, 0x1E2FF}, {0x1E5FF, 0x1E5FF}, {0x1E95E, 0x1E95F}, {0x1ECAC, 0x1ECAC}, {0x1ECB0, 0x1ECB0}, {0x1ED2E, 0x1ED2E},
+    {0x1EEF0, 0x1EEF1}, {0x1F000, 0x1F02B}, {0x1F030, 0x1F093}, {0x1F0A0, 0x1F0AE}, {0x1F0B1, 0x1F0BF}, {0x1F0C1, 0x1F0CF},
+    {0x1F0D1, 0x1F0F5}, {0x1F10D, 0x1F1AD}, {0x1F1E6, 0x1F202}, {0x1F210, 0x1F23B}, {0x1F240, 0x1F248}, {0x1F250, 0x1F251},
+    {0x1F260, 0x1F265}, {0x1F300, 0x1F6D7}, {0x1F6DC, 0x1F6EC}, {0x1F6F0, 0x1F6FC}, {0x1F700, 0x1F776}, {0x1F77B, 0x1F7D9},
+    {0x1F7E0, 0x1F7EB}, {0x1F7F0, 0x1F7F0}, {0x1F800, 0x1F80B}, {0x1F810, 0x1F847}, {0x1F850, 0x1F859}, {0x1F860, 0x1F887},
+    {0x1F890, 0x1F8AD}, {0x1F8B0, 0x1F8BB}, {0x1F8C0, 0x1F8C1}, {0x1F900, 0x1FA53}, {0x1FA60, 0x1FA6D}, {0x1FA70, 0x1FA7C},
+    {0x1FA80, 0x1FA89}, {0x1FA8F, 0x1FAC6}, {0x1FACE, 0x1FADC}, {0x1FADF, 0x1FAE9}, {0x1FAF0, 0x1FAF8}, {0x1FB00, 0x1FB92},
+    {0x1FB94, 0x1FBEF}
+};
+static const size_t kPunctSymRangeCount = sizeof(kPunctSymRanges) / sizeof(kPunctSymRanges[0]);
 // NFC 정규화 표: HF tokenizers가 쓰는 unicode-normalization-alignments 0.1.12의 표를 그대로 옮김 (Unicode 9.0.0)
 //   HF의 NFC는 Unicode 9.0 기준 → 이후 추가된 문자는 결합 순서값 0, 분해 없음으로 취급됨 (정규식 16, Digits 17과 다른 버전)
 // kNfcCcc: (코드포인트, 결합 순서값), kNfcDecomp: (코드포인트, 길이, 완전 분해 결과...), kNfcCompose: (첫 글자, 둘째 글자, 조합 결과)
@@ -3559,7 +3622,11 @@ private:
     int  bpeDigitsMode = 0;             // 0: 없음, 1: Digits(individual_digits=true), 2: Digits(연속 숫자 묶음)
     bool bpeIgnoreMerges = false;       // model.ignore_merges (단어 전체가 어휘에 있으면 병합 생략)
     bool bpeSimdSplit = false;          // Digits(개별) + GPT-2 정규식 + prefix space 없음 → SIMD 분할 사용
-    int  bpeSplitMode = 0;              // 1: Split(Qwen3.5 정규식) + ByteLevel(use_regex=false)
+    int  bpeSplitMode = 0;              // 1: Split(Qwen3.5 정규식) + ByteLevel(use_regex=false), 2: Hy-MT3 Split 단계들 + ByteLevel
+    // Hy-MT3 Split 정규식 (단계마다 하나, tokenizer.json 순서대로 적용)
+    enum HySplitStage : uint8_t { HY_SPLIT_NONE = 0, HY_SPLIT_NUM3, HY_SPLIT_CJK, HY_SPLIT_MAIN };
+    static constexpr size_t kMaxSplitStages = 8;
+    std::vector<uint8_t> bpeSplitStages;
     std::string byteToUnicodeStr[256];  // 바이트 → GPT-2 매핑 문자(UTF-8)
     int16_t unicodeToByte[512];         // 매핑 문자 코드포인트 → 바이트 (-1: 매핑 아님)
     int byteTokenId[256];               // 바이트 1개짜리 토큰의 ID (-1: 어휘에 없음)
@@ -3659,11 +3726,21 @@ private:
             for (uint32_t c = 0; c < 0x10000; ++c) if (isUnicodeSpace(c)) t[c] = UC_SPACE;
             for (size_t i = 0; i < kDigitRangeCount && kDigitRanges[i][0] < 0x10000; ++i)
                 for (uint32_t c = kDigitRanges[i][0]; c <= std::min<uint32_t>(kDigitRanges[i][1], 0xFFFF); ++c) t[c] |= kDigitFlag;
+            for (size_t i = 0; i < kPunctSymRangeCount && kPunctSymRanges[i][0] < 0x10000; ++i)
+                for (uint32_t c = kPunctSymRanges[i][0]; c <= std::min<uint32_t>(kPunctSymRanges[i][1], 0xFFFF); ++c) t[c] |= kPunctSymFlag;
             return t;
         }();
         return table.data();
     }
     static constexpr uint8_t kDigitFlag = 0x10;   // Digits 사전 토큰화 기준 숫자 (Unicode 17)
+    static constexpr uint8_t kPunctSymFlag = 0x20; // 정규식 [\p{P}\p{S}] (Hy-MT3 Split)
+
+    // [\p{P}\p{S}] 판정 (HF Split 정규식과 같은 표)
+    static bool isPunctSym(uint32_t cp) {
+        if (cp < 0x10000) return (bmpCategoryTable()[cp] & kPunctSymFlag) != 0;
+        if (cp > 0x10FFFF) return false;
+        return inRanges(nemo_unicode::kPunctSymRanges, nemo_unicode::kPunctSymRangeCount, cp);
+    }
 
     // Digits(숫자 분리) 판정: HF는 Rust char::is_numeric(Unicode 17)을 쓰므로 정규식 범주와 별도
     static bool isDigitsNumeric(uint32_t cp) {
@@ -3773,6 +3850,18 @@ private:
         return (node.is_object() && node.contains("type") && node["type"].is_string()) ? node["type"].get<std::string>() : "";
     }
 
+    // Hy-MT3 tokenizer.json의 Split 정규식 (JSON 해석 후 문자열과 정확히 같아야 함)
+    static int hySplitStageOf(const std::string& pattern) {
+        static const std::string kNum3 = "\\p{N}{1,3}";
+        static const std::string kCjk = "[\xE4\xB8\x80-\xE9\xBE\xA5\xE3\x81\x80-\xE3\x82\x9F\xE3\x82\xA0-\xE3\x83\xBF]+";   // [一-龥぀-ゟ゠-ヿ]+
+        static const std::string kMain = "[!\"#$%&'()*+,\\-./:;<=>?@\\[\\\\\\]^_`{|}~][A-Za-z]+|[^\r\n\\p{L}\\p{P}\\p{S}]?[\\p{L}\\p{M}]+"
+                                         "| ?[\\p{P}\\p{S}]+[\r\n]*|\\s*[\r\n]+|\\s+(?!\\S)|\\s+";
+        if (pattern == kNum3) return HY_SPLIT_NUM3;
+        if (pattern == kCjk) return HY_SPLIT_CJK;
+        if (pattern == kMain) return HY_SPLIT_MAIN;
+        return HY_SPLIT_NONE;
+    }
+
     // pre_tokenizer 해석: Digits → ByteLevel 순서의 조합만 지원 (train_tokenizer.py / GPT-2 / RoBERTa 계열)
     void parseBpePreTokenizer(const json& node, bool& sawByteLevel) {
         if (node.is_null()) return;
@@ -3786,9 +3875,16 @@ private:
         } else if (type == "Split") {
             static const std::string kQwen35Pattern = "(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?[\\p{L}\\p{M}]+|\\p{N}| ?[^\\s\\p{L}\\p{M}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+";
             std::string pattern = (node.contains("pattern") && node["pattern"].contains("Regex")) ? node["pattern"]["Regex"].get<std::string>() : "";
-            if (sawByteLevel || pattern != kQwen35Pattern || node.value("behavior", std::string()) != "Isolated" || node.value("invert", false))
-                throw std::runtime_error("BPE: unsupported Split pre_tokenizer (supported: Qwen3.5/3.6/3.8 regex, Isolated)");
-            bpeSplitMode = 1;
+            int hyStage = hySplitStageOf(pattern);
+            bool isolated = node.value("behavior", std::string()) == "Isolated" && !node.value("invert", false);
+            if (!sawByteLevel && isolated && pattern == kQwen35Pattern && bpeSplitMode == 0) {
+                bpeSplitMode = 1;
+            } else if (!sawByteLevel && isolated && hyStage != HY_SPLIT_NONE && bpeSplitMode != 1 && bpeSplitStages.size() < kMaxSplitStages) {
+                bpeSplitMode = 2;                                    // Hy-MT3: Split 여러 개를 순서대로 (각 조각에 다음 Split 적용)
+                bpeSplitStages.push_back(static_cast<uint8_t>(hyStage));
+            } else {
+                throw std::runtime_error("BPE: unsupported Split pre_tokenizer (supported: Qwen3.5/3.6/3.8 regex, Hy-MT3 regexes, Isolated)");
+            }
         } else if (type == "Digits") {
             if (sawByteLevel) throw std::runtime_error("BPE: Digits pre-tokenizer after ByteLevel is not supported");
             bpeDigitsMode = node.value("individual_digits", false) ? 1 : 2;
@@ -3831,6 +3927,27 @@ private:
         current->isSpecial = special;
     }
 
+    // pre_tokenizer 없이 normalizer가 ▁를 붙이는 SentencePiece BPE (예: Cohere Transcribe 2.0)
+    //   normalizer = [..., Prepend "▁", ..., Replace " "→"▁", ...], pre_tokenizer = null, ByteLevel 없음
+    static bool isPrependNormalizedSpBPE(const json& tk) {
+        if (tk.contains("pre_tokenizer") && !tk["pre_tokenizer"].is_null()) return false;
+        if (tk.contains("decoder") && jsonTypeOf(tk["decoder"]) == "ByteLevel") return false;
+        if (!tk.contains("normalizer") || tk["normalizer"].is_null()) return false;
+        const json& nz = tk["normalizer"];
+        std::vector<const json*> list;
+        if (jsonTypeOf(nz) == "Sequence" && nz.contains("normalizers")) for (const auto& c : nz["normalizers"]) list.push_back(&c);
+        else list.push_back(&nz);
+        std::string prepend;
+        for (const json* n : list)
+            if (jsonTypeOf(*n) == "Prepend" && (*n).contains("prepend") && (*n)["prepend"].is_string()) prepend = (*n)["prepend"].get<std::string>();
+        if (prepend.empty()) return false;
+        for (const json* n : list) {
+            if (jsonTypeOf(*n) != "Replace" || !(*n).contains("pattern") || !(*n)["pattern"].contains("String")) continue;
+            if ((*n)["pattern"]["String"] == " " && (*n).value("content", std::string()) == prepend) return true;
+        }
+        return false;
+    }
+
     void loadBPE(const json& tokenizer) {
         spMode = false;
         {
@@ -3838,6 +3955,7 @@ private:
             bool meta = jsonTypeOf(pre) == "Metaspace";
             if (jsonTypeOf(pre) == "Sequence") for (const auto& c : pre["pretokenizers"]) meta = meta || jsonTypeOf(c) == "Metaspace";
             if (meta) { loadSpBPE(tokenizer); return; }   // SentencePiece BPE (예: NLLB)
+            if (isPrependNormalizedSpBPE(tokenizer)) { loadSpBPE(tokenizer); return; }   // SentencePiece BPE, ▁는 normalizer가 붙임 (예: Cohere Transcribe)
         }
         const json& model = tokenizer["model"];
         isBPE = true;
@@ -3846,6 +3964,7 @@ private:
         bpeDigitsMode = 0;
         bpeSimdSplit = false;
         bpeSplitMode = 0;
+        bpeSplitStages.clear();
         bpeIgnoreMerges = model.value("ignore_merges", false);
         bpePrefixIds.clear();
         bpeSuffixIds.clear();
@@ -3876,7 +3995,9 @@ private:
                 allNfc = !nz["normalizers"].empty();
                 for (const auto& ch : nz["normalizers"]) allNfc = allNfc && jsonTypeOf(ch) == "NFC";
             }
+            bool emptySeq = jsonTypeOf(nz) == "Sequence" && (!nz.contains("normalizers") || nz["normalizers"].empty());   // 빈 Sequence = 정규화 없음 (Hy-MT3)
             if (allNfc) bpeNFC = true;
+            else if (emptySeq) {}
             else std::cerr << "Warning: BPE normalizer '" << jsonTypeOf(nz)
                            << "' is ignored (input is assumed to be normalized already)\n";
         }
@@ -3973,6 +4094,8 @@ private:
         bpeSimdSplit = (bpeDigitsMode == 1 && bpeUseRegex && !bpeAddPrefixSpace);
         if (bpeSplitMode == 1 && (bpeUseRegex || bpeAddPrefixSpace || bpeDigitsMode != 0))
             throw std::runtime_error("BPE: Qwen3.5 Split must be followed by ByteLevel(use_regex=false, add_prefix_space=false) only");
+        if (bpeSplitMode == 2 && (!sawByteLevel || bpeUseRegex || bpeAddPrefixSpace || bpeDigitsMode != 0))
+            throw std::runtime_error("BPE: Hy-MT3 Split must be followed by ByteLevel(use_regex=false, add_prefix_space=false) only");
         bpeGeneration = nextGeneration();
         bmpCategoryTable();   // 표를 미리 만들어 첫 호출 지연 제거
     }
@@ -4391,6 +4514,7 @@ private:
     void encodeSegment(const unsigned char* s, size_t n, std::vector<int>& out) const {
         if (n == 0) return;
         if (bpeSplitMode == 1) { splitWordsQwen35(s, n, out); return; }
+        if (bpeSplitMode == 2) { splitStagesHy(0, s, n, out); return; }
         if (bpeSimdSplit) { splitWordsBPE(s, n, out); return; }
         auto handlePiece = [&](const unsigned char* p, size_t len) {
             if (len == 0) return;
@@ -4489,12 +4613,51 @@ public:
     } // 생성자
     ~NemoTokenizer() { delete nodePool; } // 소멸자 (메모리 관리)
 
+    // narrow 경로: 기존 동작 그대로(MSVC 에서는 프로세스 ANSI 코드 페이지로 해석됨)
     void loadTokenizer(const std::string& filename) {
         std::ifstream file(filename);
         if (!file.is_open()) {
             throw std::runtime_error("cannot open tokenizer.json: " + filename);
         }
-    
+        loadTokenizerStream(file);
+    }
+
+    // wide 경로: 코드 페이지와 무관하게 비ASCII(한글 등) 경로를 연다.
+    // Windows(wchar_t = UTF-16)는 wchar_t* 경로 ifstream(_wfopen 계열), 그 밖은 UTF-8 로 바꿔 연다.
+    void loadTokenizer(const std::wstring& filename) {
+#ifdef _WIN32
+        std::ifstream file(filename.c_str());
+#else
+        std::ifstream file(wideToUtf8(filename));
+#endif
+        if (!file.is_open()) {
+            throw std::runtime_error("cannot open tokenizer.json: " + wideToUtf8(filename));
+        }
+        loadTokenizerStream(file);
+    }
+
+private:
+    // wchar_t 문자열 → UTF-8 (UTF-16 서로게이트 쌍 결합, 짝 없는 서로게이트는 U+FFFD). 오류 메시지·비Windows 경로용
+    static std::string wideToUtf8(const std::wstring& w) {
+        std::string out;
+        out.reserve(w.size() * 3);
+        const size_t n = w.size();
+        for (size_t i = 0; i < n; ++i) {
+            uint32_t cp = static_cast<uint32_t>(w[i]);
+            if (cp >= 0xD800 && cp <= 0xDBFF && i + 1 < n) {
+                const uint32_t lo = static_cast<uint32_t>(w[i + 1]);
+                if (lo >= 0xDC00 && lo <= 0xDFFF) { cp = 0x10000 + ((cp - 0xD800) << 10) + (lo - 0xDC00); ++i; }
+                else cp = 0xFFFD;
+            }
+            else if (cp >= 0xD800 && cp <= 0xDFFF) cp = 0xFFFD;
+            else if (cp > 0x10FFFF) cp = 0xFFFD;
+            appendUtf8(out, cp);
+        }
+        return out;
+    }
+
+    // 열린 tokenizer.json 스트림을 읽어 모델 구성 (두 loadTokenizer 오버로드 공통)
+    void loadTokenizerStream(std::ifstream& file) {
         std::string jsonText((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
         json tokenizer = json::parse(jsonText);
         ugScoreText.clear();
@@ -4723,6 +4886,7 @@ public:
         configureWordPiece(tokenizer);   // WordPiece 표준(BERT) 처리 설정
     }
 
+public:
     /**
      * 텍스트를 토큰으로 분리합니다.
      * @param text 토큰화할 텍스트
@@ -5592,6 +5756,127 @@ private:
             bpeWord(s + i, j - i, out);
             i = j;
         }
+    }
+
+    // =========================================================================================
+    // Hy-MT3 사전 토큰화: Split(Isolated)들을 tokenizer.json 순서대로 적용. 뒤 단계는 앞 단계 조각 안에서만 찾음 (HF와 같음)
+    //   NUM3 : \p{N}{1,3}
+    //   CJK  : [一-龥぀-ゟ゠-ヿ]+
+    //   MAIN : [ASCII 문장부호][A-Za-z]+ | [^\r\n\p{L}\p{P}\p{S}]?[\p{L}\p{M}]+ | ?[\p{P}\p{S}]+[\r\n]* | \s*[\r\n]+ | \s+(?!\S) | \s+
+    // 매칭 함수: 조각 s[0..n)의 i에서 시작하는 일치의 끝 (없으면 0). 대체 순서·탐욕·되돌림 결과를 그대로 재현
+    // 범주 판정은 HF Split 정규식(Oniguruma)과 같은 표 (L·M·N·\s는 기존 표, P∪S는 kPunctSymRanges)
+    // =========================================================================================
+    typedef size_t (*HyMatchFn)(const unsigned char* s, size_t n, size_t i);
+
+    static inline uint32_t hyCharAt(const unsigned char* s, size_t n, size_t i, size_t& len) {
+        if (s[i] < 0x80) { len = 1; return s[i]; }
+        return decodeUtf8(s + i, n - i, len);
+    }
+    static inline bool hyIsAsciiAlpha(uint32_t c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
+    static inline bool hyIsAsciiPunct(uint32_t c) {               // [!"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~] = ASCII 문장부호·기호 32개
+        return (c >= 0x21 && c <= 0x2F) || (c >= 0x3A && c <= 0x40) || (c >= 0x5B && c <= 0x60) || (c >= 0x7B && c <= 0x7E);
+    }
+    static inline bool hyIsLetterMark(uint32_t c) {
+        if (c < 0x80) return hyIsAsciiAlpha(c);
+        uint8_t k = uniCategoryWithMarks(c);
+        return k == UC_LETTER || k == UC_MARK;
+    }
+    static inline bool hyIsCjk(uint32_t c) {
+        return (c >= 0x4E00 && c <= 0x9FA5) || (c >= 0x3040 && c <= 0x309F) || (c >= 0x30A0 && c <= 0x30FF);
+    }
+    // i부터 [\p{L}\p{M}] 또는 [\p{P}\p{S}]가 이어지는 끝
+    static size_t hyRunLetterMark(const unsigned char* s, size_t n, size_t i) {
+        while (i < n) { size_t l; if (!hyIsLetterMark(hyCharAt(s, n, i, l))) break; i += l; }
+        return i;
+    }
+    static size_t hyRunPunctSym(const unsigned char* s, size_t n, size_t i) {
+        while (i < n) { size_t l; if (!isPunctSym(hyCharAt(s, n, i, l))) break; i += l; }
+        return i;
+    }
+    static size_t hyMatchNum3(const unsigned char* s, size_t n, size_t i) {      // \p{N}{1,3}
+        size_t j = i;
+        for (int k = 0; k < 3 && j < n; ++k) {
+            size_t l;
+            uint32_t c = hyCharAt(s, n, j, l);
+            bool num = (c < 0x80) ? (c >= '0' && c <= '9') : uniCategoryWithMarks(c) == UC_NUMBER;
+            if (!num) break;
+            j += l;
+        }
+        return j > i ? j : 0;
+    }
+    static size_t hyMatchCjk(const unsigned char* s, size_t n, size_t i) {       // [一-龥぀-ゟ゠-ヿ]+
+        size_t j = i;
+        while (j < n && s[j] >= 0x80) { size_t l; if (!hyIsCjk(hyCharAt(s, n, j, l))) break; j += l; }
+        return j > i ? j : 0;
+    }
+    static size_t hyMatchMain(const unsigned char* s, size_t n, size_t i) {
+        size_t l0;
+        const uint32_t a = hyCharAt(s, n, i, l0);
+        const size_t j0 = i + l0;
+        // 1) [ASCII 문장부호][A-Za-z]+
+        if (a < 0x80 && hyIsAsciiPunct(a)) {
+            size_t j = j0;
+            while (j < n && hyIsAsciiAlpha(s[j])) ++j;
+            if (j > j0) return j;
+        }
+        // 2) [^\r\n\p{L}\p{P}\p{S}]?[\p{L}\p{M}]+  (선택 글자를 먹고 실패하면 먹지 않고 다시: 결합 문자 a 자신이 묶음 시작)
+        const uint8_t cat = (a < 0x80) ? (hyIsAsciiAlpha(a) ? UC_LETTER : UC_OTHER) : uniCategoryWithMarks(a);
+        const bool ps = (a < 0x80) ? hyIsAsciiPunct(a) : isPunctSym(a);
+        if (a != '\r' && a != '\n' && cat != UC_LETTER && !ps) {
+            size_t e = hyRunLetterMark(s, n, j0);
+            if (e > j0) return e;
+        }
+        if (cat == UC_LETTER || cat == UC_MARK) return hyRunLetterMark(s, n, j0);
+        // 3) " ?[\p{P}\p{S}]+[\r\n]*"
+        size_t k = 0;
+        if (ps) k = hyRunPunctSym(s, n, j0);
+        else if (a == ' ' && j0 < n) {
+            size_t l1;
+            if (isPunctSym(hyCharAt(s, n, j0, l1))) k = hyRunPunctSym(s, n, j0 + l1);
+        }
+        if (k) {
+            while (k < n && (s[k] == '\r' || s[k] == '\n')) ++k;
+            return k;
+        }
+        // 4) \s*[\r\n]+  5) \s+(?!\S)  6) \s+
+        if (!isUnicodeSpace(a)) return 0;
+        size_t e = i, lastStart = i, count = 0, lastNewlineEnd = 0;
+        while (e < n) {
+            size_t l;
+            uint32_t c = hyCharAt(s, n, e, l);
+            if (!isUnicodeSpace(c)) break;
+            if (c == '\r' || c == '\n') lastNewlineEnd = e + 1;
+            lastStart = e; e += l; ++count;
+        }
+        if (lastNewlineEnd) return lastNewlineEnd;                  // 마지막 줄바꿈까지
+        return (e == n || count == 1) ? e : lastStart;              // 끝이면 전부, 아니면 마지막 공백은 다음 조각에 양보
+    }
+    static HyMatchFn hyMatcherOf(uint8_t stage) {
+        switch (stage) {
+            case HY_SPLIT_NUM3: return &hyMatchNum3;
+            case HY_SPLIT_CJK: return &hyMatchCjk;
+            default: return &hyMatchMain;
+        }
+    }
+    // stage 번째 Split으로 나누고(일치·불일치 구간 모두 조각), 각 조각에 다음 Split → 마지막은 byte-level BPE
+    void splitStagesHy(size_t stage, const unsigned char* s, size_t n, std::vector<int>& out) const {
+        if (n == 0) return;
+        if (stage >= bpeSplitStages.size()) { bpeWord(s, n, out); return; }
+        const HyMatchFn match = hyMatcherOf(bpeSplitStages[stage]);
+        size_t gap = 0, i = 0;
+        while (i < n) {
+            size_t e = match(s, n, i);
+            if (e > i) {
+                if (i > gap) splitStagesHy(stage + 1, s + gap, i - gap, out);
+                splitStagesHy(stage + 1, s + i, e - i, out);
+                i = gap = e;
+                continue;
+            }
+            size_t l;
+            hyCharAt(s, n, i, l);
+            i += l;
+        }
+        if (n > gap) splitStagesHy(stage + 1, s + gap, n - gap, out);
     }
 
     // =========================================================================================
@@ -6581,6 +6866,10 @@ private:
     // Metaspace 사전 토큰화 + BPE (정규화된 구간 하나)
     void spMetaspaceEncode(const std::string& seg, size_t from, size_t to, bool originalStart, std::vector<int>& ids, std::vector<std::string>* toks) const {
         if (to <= from) return;
+        if (spNoPreTok) {                                            // pre_tokenizer 없음: 정규화된 구간 전체가 한 단어 (HF와 같음)
+            spEmitWord(reinterpret_cast<const unsigned char*>(seg.data()) + from, to - from, ids, toks);
+            return;
+        }
         if (spWsSplit) {                                             // WhitespaceSplit: 공백으로 나누고(공백 제거) 각각 Metaspace
             const unsigned char* u = reinterpret_cast<const unsigned char*>(seg.data());
             size_t i = from, wordStart = from;
@@ -6654,8 +6943,129 @@ private:
         return ids;
     }
 
+    // BPE 단어 하나 → ID (tokenize용 토큰 문자열도)
+    void spEmitWord(const unsigned char* w, size_t n, std::vector<int>& ids, std::vector<std::string>* toks) const {
+        size_t before = ids.size();
+        spBpeWord(w, n, ids);
+        if (toks) for (size_t k = before; k < ids.size(); ++k) {
+            auto it = idToTokenMap.find(ids[k]);
+            toks->push_back(it != idToTokenMap.end() ? it->second.token : unkToken);
+        }
+    }
+
+    // ---------------------------------------------------------------- Sequence 디코더 (HF decoders: Replace, ByteFallback, Fuse, Strip)
+    enum SpDecOpType : uint8_t { SPD_REPLACE = 1, SPD_BYTE_FALLBACK, SPD_FUSE, SPD_STRIP };
+    struct SpDecOp { uint8_t type = 0; std::string from, to; uint32_t stripChar = 0; size_t start = 0, stop = 0; };
+    std::vector<SpDecOp> spDecOps;
+    bool spNoPreTok = false;                         // pre_tokenizer 없음 (▁는 normalizer Prepend/Replace가 붙임)
+
+    void parseSpDecoderSequence(const json& node) {
+        for (const auto& d : node["decoders"]) {
+            std::string ty = jsonTypeOf(d);
+            SpDecOp op;
+            if (ty == "Replace" && d.contains("pattern") && d["pattern"].contains("String")) {
+                op.type = SPD_REPLACE; op.from = d["pattern"]["String"].get<std::string>(); op.to = d.value("content", std::string());
+            } else if (ty == "ByteFallback") op.type = SPD_BYTE_FALLBACK;
+            else if (ty == "Fuse") op.type = SPD_FUSE;
+            else if (ty == "Strip") {
+                std::string c = d.value("content", std::string(" "));
+                size_t l = 0;
+                op.type = SPD_STRIP;
+                op.stripChar = c.empty() ? 0xFFFFFFFFu : decodeUtf8(reinterpret_cast<const unsigned char*>(c.data()), c.size(), l);
+                op.start = d.value("start", static_cast<size_t>(0)); op.stop = d.value("stop", static_cast<size_t>(0));
+            } else throw std::runtime_error("SentencePiece: unsupported decoder in Sequence '" + ty + "'");
+            spDecOps.push_back(op);
+        }
+    }
+    // "<0xHH>" → 바이트 (HF ByteFallback: 6바이트, u8::from_str_radix(16))
+    static bool spByteToken(const std::string& t, unsigned char& v) {
+        if (t.size() != 6 || t.compare(0, 3, "<0x") != 0 || t[5] != '>') return false;
+        int hi = hexDigitValue(t[3]), lo = hexDigitValue(t[4]);
+        if (t[3] == '+' && lo >= 0) { v = static_cast<unsigned char>(lo); return true; }
+        if (hi < 0 || lo < 0) return false;
+        v = static_cast<unsigned char>(hi * 16 + lo);
+        return true;
+    }
+    static int hexDigitValue(char c) {
+        if (c >= '0' && c <= '9') return c - '0';
+        if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+        if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+        return -1;
+    }
+    // 엄격한 UTF-8 검사 (Rust String::from_utf8과 같음: 과잉 길이·서로게이트·범위 밖 거부)
+    static bool isStrictUtf8(const std::string& s) {
+        const unsigned char* u = reinterpret_cast<const unsigned char*>(s.data());
+        for (size_t i = 0; i < s.size();) {
+            size_t l;
+            uint32_t cp = decodeUtf8(u + i, s.size() - i, l);
+            if (cp == 0xFFFFFFFFu) return false;
+            if ((l == 2 && cp < 0x80) || (l == 3 && (cp < 0x800 || (cp >= 0xD800 && cp <= 0xDFFF))) || (l == 4 && (cp < 0x10000 || cp > 0x10FFFF))) return false;
+            i += l;
+        }
+        return true;
+    }
+    static void spFlushBytes(std::string& pending, std::vector<std::string>& out) {
+        if (pending.empty()) return;
+        if (isStrictUtf8(pending)) out.push_back(pending);
+        else for (size_t k = 0; k < pending.size(); ++k) out.push_back("\xEF\xBF\xBD");   // 바이트마다 U+FFFD
+        pending.clear();
+    }
+    static void spStripToken(std::string& t, uint32_t ch, size_t start, size_t stop) {
+        const unsigned char* u = reinterpret_cast<const unsigned char*>(t.data());
+        size_t a = 0, b = t.size();
+        for (size_t k = 0; k < start && a < b; ++k) {
+            size_t l;
+            if (decodeUtf8(u + a, b - a, l) != ch) break;
+            a += l;
+        }
+        for (size_t k = 0; k < stop && b > a; ++k) {
+            size_t p = b - 1;
+            while (p > a && (u[p] & 0xC0) == 0x80) --p;
+            size_t l;
+            if (decodeUtf8(u + p, b - p, l) != ch) break;
+            b = p;
+        }
+        if (a > 0 || b < t.size()) t = t.substr(a, b - a);
+    }
+    std::string spDecodeSequence(const std::vector<std::string>& tokens) const {
+        std::vector<std::string> cur(tokens), next;
+        std::string pending;
+        for (const auto& op : spDecOps) {
+            switch (op.type) {
+                case SPD_REPLACE:
+                    if (!op.from.empty()) for (auto& t : cur) replaceAll(t, op.from, op.to);
+                    break;
+                case SPD_BYTE_FALLBACK: {
+                    next.clear(); pending.clear();
+                    for (auto& t : cur) {
+                        unsigned char v;
+                        if (spByteToken(t, v)) { pending.push_back(static_cast<char>(v)); continue; }
+                        spFlushBytes(pending, next);
+                        next.push_back(std::move(t));
+                    }
+                    spFlushBytes(pending, next);
+                    cur.swap(next);
+                    break;
+                }
+                case SPD_FUSE: {
+                    std::string all;
+                    for (const auto& t : cur) all += t;
+                    cur.assign(1, std::move(all));
+                    break;
+                }
+                case SPD_STRIP:
+                    for (auto& t : cur) spStripToken(t, op.stripChar, op.start, op.stop);
+                    break;
+            }
+        }
+        std::string out;
+        for (const auto& t : cur) out += t;
+        return out;
+    }
+
     // Metaspace 디코더: 첫 토큰의 ▁는 지우고(prepend_scheme가 never가 아니면) 나머지 ▁는 공백
     std::string spDecodeTokens(const std::vector<std::string>& tokens) const {
+        if (!spDecOps.empty()) return spDecodeSequence(tokens);
         std::string out;
         for (size_t i = 0; i < tokens.size(); ++i) {
             std::string tk = tokens[i];
@@ -6685,12 +7095,19 @@ private:
                 else throw std::runtime_error("SentencePiece: unsupported pre_tokenizer '" + jsonTypeOf(c) + "'");
             }
         }
-        if (!ms) throw std::runtime_error("SentencePiece: Metaspace pre_tokenizer not found");
-        spRep = (*ms).value("replacement", std::string("\xE2\x96\x81"));
-        spPrepend = prependSchemeOf(*ms);
-        spSplit = (*ms).value("split", true);
+        spNoPreTok = !ms && pre.is_null() && !spUnigram && isPrependNormalizedSpBPE(tk);   // ▁는 normalizer가 붙임, 문장 전체가 한 단어
+        if (!ms && !spNoPreTok) throw std::runtime_error("SentencePiece: Metaspace pre_tokenizer not found");
+        if (ms) {
+            spRep = (*ms).value("replacement", std::string("\xE2\x96\x81"));
+            spPrepend = prependSchemeOf(*ms);
+            spSplit = (*ms).value("split", true);
+        } else {
+            spRep = "\xE2\x96\x81"; spPrepend = 2; spSplit = false;
+        }
         spDecodePrepend = (tk.contains("decoder") && jsonTypeOf(tk["decoder"]) == "Metaspace") ? prependSchemeOf(tk["decoder"]) : spPrepend;
-        if (tk.contains("decoder") && !tk["decoder"].is_null() && jsonTypeOf(tk["decoder"]) != "Metaspace")
+        spDecOps.clear();
+        if (tk.contains("decoder") && jsonTypeOf(tk["decoder"]) == "Sequence") parseSpDecoderSequence(tk["decoder"]);
+        else if (tk.contains("decoder") && !tk["decoder"].is_null() && jsonTypeOf(tk["decoder"]) != "Metaspace")
             throw std::runtime_error("SentencePiece BPE: unsupported decoder '" + jsonTypeOf(tk["decoder"]) + "'");
         // 정규화
         spNorms.clear(); spTrie.clear(); spNormBlob.clear();
